@@ -311,6 +311,61 @@ export class ProfileWindow extends EventDispatcher {
 			this.viewerPickSphere.scale.set(scale, scale, scale);
 		};
 
+// Profile point picking
+			this.renderArea.dblclick(e => {
+				
+				let rect = this.renderArea[0].getBoundingClientRect();
+				let x = e.clientX - rect.left;
+				let y = e.clientY - rect.top;
+
+				let newMouse = new Vector2(x, y);
+				
+				let radius = Math.abs(this.scaleX.invert(0) - this.scaleX.invert(40));
+				let mileage = this.scaleX.invert(this.mouse.x);
+				let elevation = this.scaleY.invert(this.mouse.y);
+
+				let closest = this.selectPoint(mileage, elevation, radius);
+
+				if (closest) {
+					let point = closest.point;	
+
+					let position = new Float64Array([
+							point.position[0] + closest.pointcloud.position.x,
+							point.position[1] + closest.pointcloud.position.y,
+							point.position[2] + closest.pointcloud.position.z
+					]);
+
+
+					var myself = this;
+					
+					vex.dialog.prompt({
+						message: 'Code:',
+						placeholder: '',
+						callback: function (value) {
+		
+							let measure = new Potree.Measure();
+							measure.maxMarkers = 1;					
+							measure.name = value;
+							measure.showDistances = false;
+							measure.showCoordinates = true;
+										
+							let pos = new Vector3(position[0], position[1], position[2]);
+													
+							measure.addMarker(pos);
+				
+							myself.viewer.scene.addMeasurement(measure);
+		
+						}
+					});			
+										
+					
+	
+				}
+				
+				
+			});
+
+		
 		this.renderArea.mousemove(e => {
 			if (this.pointclouds.size === 0) {
 				return;
