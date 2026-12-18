@@ -517,11 +517,11 @@ export class ProfileWindow extends EventDispatcher {
 			let cPos = [this.scaleX.invert(this.mouse.x), this.scaleY.invert(this.mouse.y)];
 
 			if (ndelta > 0) {
-				// + 10%
-				this.scale.multiplyScalar(1.1);
+				// + 20%
+				this.scale.multiplyScalar(1.2);
 			} else {
-				// - 10%
-				this.scale.multiplyScalar(100 / 110);
+				// - 20%
+				this.scale.multiplyScalar(100 / 120);
 			}
 
 			this.updateScales();
