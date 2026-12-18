@@ -64,6 +64,134 @@ export class Sidebar{
 
 		// ANGLE
 		let elToolbar = $('#tools');
+
+		// CODED POINT
+			elToolbar.append(this.createToolIcon(
+				Potree.resourcePath + '/icons/pointfeature.png',
+				'[title]tt.point_measurement',
+    				() => {
+		
+					$('#menu_measurements').next().slideDown();
+                        
+					var myself = this;
+						
+		vex.dialog.prompt({
+			message: 'Code:',
+			placeholder: '',
+			callback: function (value) {
+		
+				let measurement = myself.measuringTool.startInsertion({
+					showDistances: false,
+					showAngles: false,
+					showCoordinates: true,
+					showArea: false,
+					closed: true,
+					maxMarkers: 1,
+					name: value
+				});
+
+				let measurementsRoot = $("#jstree_scene").jstree().get_json("measurements");
+				let jsonNode = measurementsRoot.children.find(child => child.data.uuid === measurement.uuid);
+				$.jstree.reference(jsonNode.id).deselect_all();
+				$.jstree.reference(jsonNode.id).select_node(jsonNode.id);
+		
+			}
+		});		
+		
+    }
+));
+			
+			
+			// CODED LINE FEATURE	
+		
+elToolbar.append(this.createToolIcon(
+	Potree.resourcePath + '/icons/linefeature.png','LINE FEATURE',
+	() => {			
+		
+		$('#menu_measurements').next().slideDown();
+			
+		var myself = this;
+						
+		vex.dialog.prompt({
+			message: 'Code:',
+			placeholder: '',
+			callback: function (value) {
+			
+			
+			let measurement = myself.measuringTool.startInsertion({
+				showDistances: false,
+				showName: true,
+				showCoordinates: true,
+				showArea: false,
+				closed: false,
+				name: value
+			});
+
+			let measurementsRoot = $("#jstree_scene").jstree().get_json("measurements");
+			let jsonNode = measurementsRoot.children.find(child => child.data.uuid === measurement.uuid);
+			$.jstree.reference(jsonNode.id).deselect_all();
+			$.jstree.reference(jsonNode.id).select_node(jsonNode.id);		
+
+		}
+		});	
+
+			
+	}
+));
+
+
+
+
+// CODED POLY FEATURE	
+		
+elToolbar.append(this.createToolIcon(
+	Potree.resourcePath + '/icons/polyfeature.png','POLY FEATURE',
+	() => {			
+		
+		$('#menu_measurements').next().slideDown();
+			
+		var myself = this;
+						
+		vex.dialog.prompt({
+			message: 'Code:',
+			placeholder: '',
+			callback: function (value) {
+			
+			
+			let measurement = myself.measuringTool.startInsertion({
+				showDistances: false,
+				showName: true,
+				showCoordinates: true,
+				showArea: false,
+				closed: true,
+				name: value
+			});
+
+			let measurementsRoot = $("#jstree_scene").jstree().get_json("measurements");
+			let jsonNode = measurementsRoot.children.find(child => child.data.uuid === measurement.uuid);
+			$.jstree.reference(jsonNode.id).deselect_all();
+			$.jstree.reference(jsonNode.id).select_node(jsonNode.id);		
+
+		}
+		});	
+
+			
+	}
+));
+
+
+
+
+
+
+
+
+
+
+
+
+
+		
 		elToolbar.append(this.createToolIcon(
 			Potree.resourcePath + '/icons/angle.png',
 			'[title]tt.angle_measurement',
