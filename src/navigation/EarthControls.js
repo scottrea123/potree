@@ -23,6 +23,47 @@ export class EarthControls extends EventDispatcher {
 
 		this.tweens = [];
 
+		// Keyboard navigation
+this.keys = {
+    w: false,
+    a: false,
+    s: false,
+    d: false
+};
+
+this.keyboardSpeed = 1.0;
+
+this.onKeyDown = (e) => {
+    if (!this.enabled) return;
+
+    // Don't capture keys when typing in an input
+    if (e.target.closest('input, textarea, select, [contenteditable="true"]')) {
+        return;
+    }
+
+    let key = e.key.toLowerCase();
+
+    if (this.keys.hasOwnProperty(key)) {
+        this.keys[key] = true;
+        e.preventDefault();
+    }
+};
+
+this.onKeyUp = (e) => {
+    let key = e.key.toLowerCase();
+
+    if (this.keys.hasOwnProperty(key)) {
+        this.keys[key] = false;
+    }
+};
+
+window.addEventListener('keydown', this.onKeyDown);
+window.addEventListener('keyup', this.onKeyUp);
+
+window.addEventListener('blur', () => {
+    this.keys = { w: false, a: false, s: false, d: false };
+});
+
 		{
 			let sg = new THREE.SphereGeometry(1, 16, 16);
 			let sm = new THREE.MeshNormalMaterial();
