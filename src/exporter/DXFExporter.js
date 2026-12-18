@@ -21,7 +21,7 @@ export class DXFExporter {
 		let dxfSection = `0
 CIRCLE
 8
-layer_point
+` + measurement.name + `
 10
 ${position.x}
 20
@@ -30,7 +30,23 @@ ${position.y}
 ${position.z}
 40
 1.0
+0
+TEXT
+8
+${measurement.name}
+10
+${position.x}
+20
+${position.y}
+30
+${position.z}
+40
+2.0
+1
+${measurement.name}
 `;
+
+
 
 		return dxfSection;
 	}
@@ -46,7 +62,7 @@ ${position.z}
 		let dxfSection = `0
 POLYLINE
 8
-layer_polyline
+` + measurement.name + `
 62
 1
 66
