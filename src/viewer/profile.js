@@ -1065,7 +1065,7 @@ export class ProfileWindowController {
 			const dir = end.clone().sub(start).normalize();
 			const up = new THREE.Vector3(0, 0, 1);
 			const forward = up.cross(dir);
-			const move = forward.clone().multiplyScalar(profile.width / 2);
+			const move = forward.clone().multiplyScalar(parseInt($("#potree_profile_rotate_amount").val()));
 
 			this.profileWindow.autoFitEnabled = false;
 
@@ -1083,7 +1083,7 @@ export class ProfileWindowController {
 			const dir = end.clone().sub(start).normalize();
 			const up = new THREE.Vector3(0, 0, 1);
 			const forward = up.cross(dir);
-			const move = forward.clone().multiplyScalar(-profile.width / 2);
+			const move = forward.clone().multiplyScalar(-parseInt($("#potree_profile_rotate_amount").val()));
 
 			this.profileWindow.autoFitEnabled = false;
 
