@@ -89,6 +89,54 @@ window.addEventListener('blur', () => {
 
 			let camStart = this.camStart;
 			let camera = this.scene.getActiveCamera();
+
+
+			// WASD keyboard navigation
+if (this.enabled) {
+
+    let forward = 0;
+    let sideways = 0;
+
+    if (this.keys.w) forward += 1;
+    if (this.keys.s) forward -= 1;
+    if (this.keys.d) sideways += 1;
+    if (this.keys.a) sideways -= 1;
+
+    if (forward !== 0 || sideways !== 0) {
+
+        // Normalize diagonal movement
+        let length = Math.sqrt(forward * forward + sideways * sideways);
+
+        forward /= length;
+        sideways /= length;
+
+        // Movement speed in world units per second
+        let speed = this.viewer.getMoveSpeed() * this.keyboardSpeed;
+
+        // Camera-relative horizontal directions
+        let yaw = view.yaw;
+
+        let forwardVector = new Vector3(
+            -Math.sin(yaw),
+            Math.cos(yaw),
+            0
+        );
+
+        let sideVector = new Vector3(
+            Math.cos(yaw),
+            Math.sin(yaw),
+            0
+        );
+
+        let movement = forwardVector.multiplyScalar(forward)
+            .add(sideVector.multiplyScalar(sideways))
+            .multiplyScalar(speed * delta);
+
+        view.position.add(movement);
+    }
+}
+
+			
 			let view = this.viewer.scene.view;
 
 			// let camera = this.viewer.scene.camera;
