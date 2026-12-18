@@ -615,7 +615,7 @@ export class Measure extends THREE.Object3D {
 				let coordinateLabel = this.coordinateLabels[0];
 				
 				let msg = position.toArray().map(p => Utils.addCommas(p.toFixed(2))).join(" / ");
-				coordinateLabel.setText(msg);
+				coordinateLabel.setText(this.name);
 
 				coordinateLabel.visible = this.showCoordinates;
 			}
